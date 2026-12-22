@@ -8,15 +8,15 @@
 :root {
   --primary: #2a7c6f;
   --primary-dark: #1b534a;
-  --primary-light: #40bca8;
-  --accent-gold: #c5a059;
-  --accent-gold-light: #dfc285;
+  --primary-light: #62e3cd;
+  --accent-gold: #d4ae60;
+  --accent-gold-light: #fae09b;
   --bg-dark: #0f1413;
   --bg-darker: #090c0c;
-  --bg-card: rgba(22, 33, 31, 0.85);
-  --bg-card-hover: rgba(28, 43, 40, 0.95);
-  --text-light: #f6f8f7;
-  --text-muted: #b8c7c3;
+  --bg-card: rgba(14, 22, 20, 0.92);
+  --bg-card-hover: rgba(20, 32, 29, 0.97);
+  --text-light: #ffffff;
+  --text-muted: #e2ece9;
   --text-dark: #1a2421;
   --bg-light: #fbfbfa;
   --border-color: rgba(64, 188, 168, 0.22);
@@ -857,7 +857,7 @@ textarea.form-control {
   justify-content: space-between;
   align-items: center;
   font-size: 13px;
-  color: #72827e;
+  color: #c8d6d2;
 }
 
 /* ==========================================================================
