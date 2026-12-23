@@ -37,6 +37,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -55,6 +56,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 /* ==========================================================================
@@ -329,7 +331,7 @@ main {
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 28px;
   margin-bottom: 50px;
 }
@@ -345,6 +347,8 @@ main {
   transition: var(--transition);
   position: relative;
   overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .pricing-card.featured {
@@ -458,7 +462,7 @@ main {
 
 .books-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 30px;
   margin: 35px 0 60px;
 }
@@ -472,6 +476,8 @@ main {
   transition: var(--transition);
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .book-card:hover {
@@ -484,17 +490,18 @@ main {
   width: 100%;
   height: 340px;
   overflow: hidden;
-  background: #080a0a;
+  background: #0b1412;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  padding: 8px;
 }
 
 .book-cover-wrap img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.5s ease;
 }
 
@@ -588,6 +595,34 @@ main {
   padding: 40px;
   margin-bottom: 40px;
   box-shadow: var(--shadow);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.vision-split {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.vision-text {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.vision-media {
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 450px;
+  margin: 0 auto;
+}
+
+.cta-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
 }
 
 .content-section h2 {
@@ -628,7 +663,7 @@ main {
 
 .spell-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 15px;
   margin: 25px 0;
 }
@@ -642,6 +677,9 @@ main {
   align-items: center;
   gap: 12px;
   font-size: 15px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .spell-item .icon {
@@ -655,7 +693,7 @@ main {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 40px;
   align-items: start;
 }
@@ -666,6 +704,8 @@ main {
   border-radius: var(--radius);
   padding: 36px;
   box-shadow: var(--shadow);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .contact-info-card h3 {
@@ -696,6 +736,10 @@ main {
   flex-shrink: 0;
 }
 
+.info-text {
+  min-width: 0;
+}
+
 .info-text h4 {
   font-size: 14px;
   text-transform: uppercase;
@@ -708,6 +752,8 @@ main {
   color: var(--text-light);
   font-size: 16px;
   text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .info-text a:hover {
@@ -721,6 +767,8 @@ main {
   border-radius: var(--radius);
   padding: 36px;
   box-shadow: var(--shadow);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .form-card h3 {
@@ -945,7 +993,7 @@ textarea.form-control {
 .promo-ad-points {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 10px 18px;
   margin-bottom: 22px;
 }
@@ -1051,7 +1099,7 @@ textarea.form-control {
 
 .comparison-ad-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px;
   margin-bottom: 24px;
 }
@@ -1180,15 +1228,17 @@ textarea.form-control {
 @media (max-width: 900px) {
   .contact-grid,
   .comparison-ad-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 
   .promo-ad-banner {
-    grid-template-columns: 1fr;
-    padding: 26px 22px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 26px 20px;
+    gap: 22px;
   }
 
-  .promo-ad-title {
+  .promo-ad-banner .promo-ad-title {
     font-size: 24px;
   }
 
@@ -1198,51 +1248,250 @@ textarea.form-control {
 }
 
 @media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+    font-size: 15px;
+  }
+
+  .container {
+    padding: 24px 16px;
+  }
+
   .top-bar {
     flex-direction: column;
     gap: 6px;
     text-align: center;
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .top-bar-left {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .main-header {
+    padding: 12px 16px;
+  }
+
+  .brand-title {
+    font-size: 20px;
+    letter-spacing: 1.5px;
+  }
+
+  .brand-subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
   }
 
   .nav-menu {
-    position: fixed;
-    top: 75px;
+    position: absolute;
+    top: 100%;
     left: -100%;
     width: 100%;
-    height: calc(100vh - 75px);
+    height: calc(100vh - 64px);
+    height: calc(100dvh - 64px);
     background: rgba(15, 20, 19, 0.98);
     backdrop-filter: blur(15px);
     flex-direction: column;
     justify-content: flex-start;
-    padding: 40px 20px;
-    gap: 25px;
+    padding: 32px 20px;
+    gap: 22px;
     transition: var(--transition);
     border-top: 1px solid var(--border-color);
+    overflow-y: auto;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 999;
   }
 
   .nav-menu.open {
     left: 0;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .nav-menu .nav-link {
+    font-size: 18px;
   }
 
   .menu-toggle {
     display: block;
   }
 
+  .hero-banner {
+    padding: 34px 16px 28px;
+  }
+
   .hero-title {
-    font-size: 32px;
+    font-size: 28px;
+    letter-spacing: 1px;
   }
 
   .hero-subtitle {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .hero-bio {
-    padding: 20px;
+    padding: 18px 16px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .section-title-wrap {
+    margin: 26px 0 22px;
+    padding: 18px 16px;
+  }
+
+  .section-title {
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+
+  .pricing-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .pricing-card {
+    padding: 24px 18px;
+  }
+
+  .pricing-card.featured {
+    transform: none;
+  }
+
+  .pricing-header h3 {
+    font-size: 20px;
+  }
+
+  .price-tag {
+    font-size: 28px;
+  }
+
+  .books-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin: 24px 0 40px;
+  }
+
+  .content-section {
+    padding: 22px 16px;
+    margin-bottom: 24px;
+  }
+
+  .content-section h2 {
+    font-size: 22px;
+  }
+
+  .content-section h3 {
+    font-size: 19px;
+  }
+
+  .spell-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vision-text,
+  .vision-media {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+
+  .cta-btn-group .card-btn {
+    width: 100%;
+  }
+
+  .service-highlight-box {
+    padding: 16px;
+    margin: 18px 0;
+  }
+
+  .contact-info-card,
+  .form-card {
+    padding: 22px 16px;
+  }
+
+  .contact-info-card h3,
+  .form-card h3 {
+    font-size: 20px;
+  }
+
+  .comparison-ad-wrap {
+    padding: 18px 14px;
+  }
+
+  .comparison-ad-header h3 {
+    font-size: 20px;
+  }
+
+  .comparison-ad-header p {
+    font-size: 15px;
+  }
+
+  .comp-col {
+    padding: 18px 14px;
+  }
+
+  .comp-col-price {
+    font-size: 28px;
+  }
+
+  .comparison-ad-footer {
+    flex-direction: column;
+  }
+
+  .comparison-ad-footer .card-btn {
+    width: 100%;
+  }
+
+  .promo-ad-section {
+    margin: 24px auto 30px;
+  }
+
+  .promo-ad-banner {
+    padding: 20px 16px;
+  }
+
+  .promo-ad-banner .promo-ad-title {
+    font-size: 21px;
+  }
+
+  .promo-ad-banner .promo-ad-subtitle {
+    font-size: 16px;
+  }
+
+  .promo-ad-box {
+    padding: 20px 16px;
+  }
+
+  .promo-ad-price {
+    font-size: 36px;
+  }
+
+  .card-btn {
+    padding: 12px 16px !important;
+    font-size: 14px;
+  }
+
+  .site-footer {
+    padding: 36px 16px 92px;
+    margin-top: 36px;
   }
 
   .footer-bottom {
     flex-direction: column;
     gap: 12px;
     text-align: center;
+  }
+
+  .floating-whatsapp {
+    bottom: 18px;
+    right: 18px;
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
   }
 }
